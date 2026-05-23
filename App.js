@@ -1,20 +1,56 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import Principal from "./src/Telas/Principal";
+import Carnaval from "./src/Telas/Carnaval";
+import FestaJunina from "./src/Telas/FestaJunina";
+import Halloween from "./src/Telas/Halloween";
 
-export default function App() {
+const Stack = createNativeStackNavigator();
+
+function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Principal">
+        <Stack.Screen
+          name="Principal"
+          component={Principal}
+          options={{
+            title: "Bem-Vindo(a)",
+            headerStyle: { backgroundColor: "black" },
+            headerTintColor: "white",
+          }}
+        />
+        <Stack.Screen
+          name="Carnaval"
+          component={Carnaval}
+          options={{
+            title: "Carnaval",
+            headerStyle: { backgroundColor: "red" },
+            headerTintColor: "black",
+          }}
+        />
+        <Stack.Screen
+          name="FestaJunina"
+          component={FestaJunina}
+          options={{
+            title: "Festa Junina",
+            headerStyle: { backgroundColor: "blue" },
+            headerTintColor: "white",
+          }}
+        />
+        <Stack.Screen
+          name="Halloween"
+          component={Halloween}
+          options={{
+            title: "Halloween",
+            headerStyle: { backgroundColor: "yellow" },
+            headerTintColor: "black",
+          }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
